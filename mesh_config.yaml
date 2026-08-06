@@ -1,0 +1,82 @@
+airfoil:
+  contour_file: "ONERA-OAT15A_coordiantes.dat"
+
+  spline_degree: 2
+
+
+airfoil_boundary:
+  n_points: 500
+  n_points_te: 10
+  weight_upper: 2.0
+  weight_curvature: 6.0
+  weight_te: 4.0
+  fraction_te: 0.2
+  max_size_ratio: 1.15
+  n_points_high_res: 5000
+  max_relax_iter: 100
+
+
+airfoil_extrusion:
+  cell_thickness: 0.00001      # Absolute length. Must be > 0.
+  growth: 1.03                 # Dimensionless growth ratio. Should be >= 1.
+  extrusion_distance: 0.3      # Absolute length. Must be > 0.
+
+
+shock_box:
+  growth: 1.01                 # Dimensionless growth ratio. Should be >= 1.
+  box_height: 0.6              # Normalized by chord length. Must be > 0.
+  xmin: 0.05                   # Normalized by chord length and measured from LE.
+  xmax: 0.7                    # Normalized by chord length and measured from LE. Must be > xmin.
+
+
+wake_tunnel:
+  n_points: 70                 # Points across the trailing-edge closure line (n_points + 1 are generated).
+  length: 5.0                  # Normalized by chord length; downstream wake length from TE/wake start. Must be > 0.
+  angle: 5.0                   # Wake opening angle in degrees.
+
+  trailing_edge:
+    blunt: True                # True:  the trailing-edge gap is closed by a straight vertical line.
+                               # False: the trailing-edge gap is closed by a spline-like rounded cap.
+
+  near_wake:                   # Structured block(s) between the trailing edge and the wake tunnel.
+    type: "rectangular"        # Use "circular" or "rectangular".
+
+    circular:
+      fraction_structured: 1.0 # Fraction of the boundary layer height covered by the TE cap block.
+
+    rectangular:
+      length: 0.3              # Normalized by chord length; length of the wake rectangle, measured from
+                               # the TE. Must reach past the outer boundary-layer corners.
+      funnel_angle: 10.0       # Half-angle in degrees of the central block that widens the TE line.
+                               # Must stay inside the boundary layer height.
+      growth: 1.03             # Dimensionless streamwise growth ratio of the wake rectangle. Should be
+                               # >= 1. The first cell always matches the streamwise cell size at the TE.
+
+
+tria_mesh_settings:
+  fill_shape: "tria"           # Use "tria" or "quad".
+
+  # Mesh sizes below are absolute lengths and must be > 0.
+  wake_size_left: 0.02         # Absolute length near wake inlet. Must be > 0.
+  wake_size_right: 0.1         # Absolute length near wake outlet. Must be > 0.
+
+  farfield:
+    circle_center: [0.5, 0.0]  # Absolute coordinates.
+    circle_radius: 2.0         # Absolute length. Must be > 0.
+    inner_size: 0.02           # Absolute mesh size near inner boundary. Must be > 0.
+    circle_size: 0.12          # Absolute mesh size near circular refinement boundary. Must be > 0.
+    circle_distmax: 0.7        # Absolute grading distance inside circular region. Must be > 0.
+
+    farfield_start_size: 0.12  # Absolute starting mesh size outside circular region. Must be > 0.
+    max_size: 3.2              # Absolute maximum farfield mesh size. Must be > 0.
+
+    outer_distmax: 20.0        # Absolute grading distance outside circular region. Must be > 0.
+
+
+farfield:
+  radius: 50.0                 # Absolute length. Must be > 0.
+  length: 100.0                # Absolute downstream length. Must be > 0.
+
+
+output:
+  obj_filename: "mesh.obj"

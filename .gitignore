@@ -1,2 +1,7 @@
 aero
 *.dat
+*.obj
+__py*
+*.msh
+*.vtk
+*.vtu
